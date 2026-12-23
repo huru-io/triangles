@@ -72,7 +72,3 @@ The smoke test imports only the library and checks the empty graph, the pentagon
 J. and Huru (2026). *Triangles. Single-colour triangles in two-coloured complete graphs*, [v0.1.0](https://github.com/huru-io/triangles/tree/v0.1.0). See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
-
-## Release checks
-
-Before publication, an independent reviewer must test the exact version and scan it for leaks. Reuse results only for files proven byte-identical. Check the public result afterwards.
