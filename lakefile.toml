@@ -1,5 +1,7 @@
 name = "triangles"
 defaultTargets = ["Triangles"]
+# Triangles.lean has no `module` header, so Lake would warn about each Mathlib import.
+allowNonModules = true
 
 [leanOptions]
 warningAsError = true
