@@ -20,13 +20,13 @@ jobs:
         id: build
         shell: bash
         run: |
-          if ! lake build > "$RUNNER_TEMP/build.log" 2>&1; then
+          if ! lake build --wfail > "$RUNNER_TEMP/build.log" 2>&1; then
             cat "$RUNNER_TEMP/build.log"
             python3 - "$RUNNER_TEMP/build.log" <<'PYTHON'
           import pathlib, re, sys
           lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
           hits = [i for i, line in enumerate(lines)
-                  if re.search(r"^error:|^fatal:|killed|out of memory", line, re.I)]
+                  if re.search(r"^error:|^warning:|^fatal:|killed|out of memory", line, re.I)]
           for i in hits[:8] or [max(0, len(lines) - 10)]:
               msg = "\n".join(lines[i:i+30])[:1800]
               print("::error::" + msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
