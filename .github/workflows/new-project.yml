@@ -1,0 +1,54 @@
+name: New project
+# Builds a new project that requires a released version of Triangles, the way the README tells a reader to.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag, for example v0.1.1
+        required: true
+        default: v0.1.1
+  pull_request:
+    paths:
+      - .github/workflows/new-project.yml
+      - Tests/new_project.py
+      - Tests/test_new_project.py
+permissions:
+  contents: read
+env:
+  VERSION: ${{ inputs.version || 'v0.1.1' }}
+jobs:
+  new-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ env.VERSION }}
+          path: release
+          persist-credentials: false
+      - run: python3 Tests/test_new_project.py
+      - name: Write the project from the README of that version
+        run: python3 Tests/new_project.py make release "$VERSION" consumer
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+          lake-package-directory: consumer
+      - name: Fetch Triangles as the README says
+        working-directory: consumer
+        run: lake update triangles
+      - name: The version must be the released commit
+        run: python3 Tests/new_project.py locked release consumer
+      - name: Build; any warning is a failure
+        working-directory: consumer
+        run: lake build --wfail
+      - name: Axioms of six_lower and six_sharp
+        run: |
+          set -euo pipefail
+          (cd consumer && lake env lean -DwarningAsError=true Axioms.lean) | tee "$RUNNER_TEMP/axioms.log"
+          python3 Tests/new_project.py axioms "$RUNNER_TEMP/axioms.log"
