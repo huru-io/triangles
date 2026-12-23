@@ -24,6 +24,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/gitleaks" git . --no-banner --redact --exit-code 1
           "$RUNNER_TEMP/gitleaks" dir . --no-banner --redact --exit-code 1
+      - name: Test the leak gate
+        run: python3 Tests/test_leak_gate.py
       - name: Check public deny list
         if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
         run: python3 .github/leak_gate.py
