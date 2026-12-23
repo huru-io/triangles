@@ -1,12 +1,18 @@
 # Single-colour triangles
 
-Colour each edge between six vertices red or blue. How few triangles can have all three edges the same colour?
+This repository formalizes a known result of A. W. Goodman (1959) in Lean. Join every pair of six dots with a red or blue line and at least two triangles will have all three sides the same colour. The proof and examples illustrate the result and claim no new mathematics.
+
+* **Main result** [`Triangles.six_lower`](Triangles.lean#L244) proves the lower bound and [`Triangles.six_sharp`](Triangles.lean#L291) shows that two suffice.
+* **Original paper** A. W. Goodman, *On Sets of Acquaintances and Strangers at Any Party* (1959). This repository includes no paper or briefing PDFs.
+* [Check the proof](#checking-the-proof) or [cite the software](#citation-and-license).
+
+## Why exactly two?
 
 **Two suffice** ([`Triangles.six_sharp`](Triangles.lean)). Split the vertices into two groups of three. Make edges within each group red and all edges between groups blue. Each group gives one red triangle. Any other triple has one red edge and two blue edges.
 
 **Two are necessary** ([`Triangles.six_lower`](Triangles.lean)). At a vertex with red degree d there are d(5 − d) ways to choose one red and one blue edge. This is at most six, with equality at d = 2 or 3. A mixed triangle contributes one such pair at each endpoint of its uniquely coloured edge. A single-colour triangle contributes none. Thus at most 6 × 6 / 2 = 18 of the 20 triples are mixed. Equality holds precisely when every red degree is two or three.
 
-This argument follows A. W. Goodman, *On Sets of Acquaintances and Strangers at Any Party* (1959). For n vertices and M single-colour triples, it gives
+For n vertices and M single-colour triples, Goodman’s argument gives
 
     2 M + ∑ᵥ dᵥ (n − 1 − dᵥ) = 2 choose(n, 3).
 
