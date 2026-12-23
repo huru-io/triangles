@@ -32,7 +32,7 @@ Use Lean 4.35.0 and the pinned Mathlib revision. Add this to your project's `lak
 [[require]]
 name = "triangles"
 git = "https://github.com/huru-io/triangles.git"
-rev = "v0.1.0"
+rev = "v0.1.1"
 ```
 
 Run `lake update triangles` and commit the resolved manifest. For a tested example, see [the smoke test](Tests/Smoke.lean). It imports `Triangles` and proves that the minimum on six vertices is two.
@@ -69,6 +69,6 @@ The smoke test imports only the library and checks the empty graph, the pentagon
 
 ## Citation and license
 
-J. and Huru (2026). *Triangles. Single-colour triangles in two-coloured complete graphs*, [v0.1.0](https://github.com/huru-io/triangles/tree/v0.1.0). See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
+J. and Huru (2026). *Triangles. Single-colour triangles in two-coloured complete graphs*, [v0.1.1](https://github.com/huru-io/triangles/tree/v0.1.1). See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

@@ -6,8 +6,8 @@ abstract: "Lean formalization of a known triangle bound due to Goodman (1959), w
 authors:
   - name: "J."
   - name: "Huru"
-version: "0.1.0"
-date-released: "2026-12-22"
+version: "0.1.1"
+date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/huru-io/triangles"
-url: "https://github.com/huru-io/triangles/tree/v0.1.0"
+url: "https://github.com/huru-io/triangles/tree/v0.1.1"
