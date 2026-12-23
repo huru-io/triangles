@@ -31,14 +31,19 @@ jobs:
           persist-credentials: false
       - run: python3 Tests/test_new_project.py
       - name: Write the project from the README of that version
-        run: python3 Tests/new_project.py make release "$VERSION" consumer
+        run: |
+          python3 Tests/new_project.py make release "$VERSION" consumer
+          cat consumer/lakefile.toml
+      # Only installs Lean. It needs a folder with a manifest, and the new project has none yet.
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
         with:
           auto-config: "false"
           build: "false"
+          test: "false"
+          lint: "false"
           use-mathlib-cache: "false"
           use-github-cache: "false"
-          lake-package-directory: consumer
+          lake-package-directory: release
       - name: Fetch Triangles as the README says
         working-directory: consumer
         run: lake update triangles
