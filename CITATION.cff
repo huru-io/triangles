@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software and identify the theorem and revision used."
 title: "Triangles. Single-colour triangles in two-coloured complete graphs"
 type: software
+abstract: "Lean formalization of a known triangle bound due to Goodman (1959), with a six-vertex example attaining the bound."
 authors:
   - name: "J."
   - name: "Huru"
