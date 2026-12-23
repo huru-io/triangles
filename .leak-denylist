@@ -1,0 +1,12 @@
+# Leak gate deny-list (public, generic). One Python regex per line.
+# Private repo names and internal hosts live in the LEAK_DENYLIST_PRIVATE
+# org secret, never here. Internal decision notes belong in private repos.
+\.svc\.cluster\.local\b
+\b[a-z0-9-]+\.(internal|lan|corp)\b
+(?<![\w.])/Users/[A-Za-z]
+(?<![\w.])/home/[a-z]
+\b(MF|NOT|LOOM|AD)-[0-9]+\b
+(?i)\binternal[- ](only|decision|note)\b
+(?i)\bdo not publish\b
+(?i)\bowner item\b
+(?i)\bdecision for [a-z]+\b

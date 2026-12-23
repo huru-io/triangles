@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the theorem and revision used."
+title: "Triangles. Single-colour triangles in two-coloured complete graphs"
+type: software
+authors:
+  - name: "J."
+  - name: "Huru"
+version: "0.1.0"
+date-released: "2026-12-22"
+license: Apache-2.0
+repository-code: "https://github.com/huru-io/triangles"
+url: "https://github.com/huru-io/triangles/tree/v0.1.0"
