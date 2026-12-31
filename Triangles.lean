@@ -240,7 +240,7 @@ private theorem degree_cases (a b : ℕ) (h : a + b = 5) :
     (a * b = 6 ∧ (a = 2 ∨ a = 3)) ∨ (a * b ≤ 4 ∧ a ≠ 2 ∧ a ≠ 3) := by
   have : a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 ∨ a = 5 := by omega
   rcases this with h'|h'|h'|h'|h'|h' <;> subst a <;> omega
-
+/-- Every red-blue colouring of the complete graph on six vertices has at least two single-colour triangles. -/
 theorem six_lower (G : Colouring (Fin 6)) : 2 ≤ mono G := by
   have h := goodman_lower G
   rw [Fintype.card_fin] at h
@@ -287,7 +287,7 @@ theorem six_eq_iff (G : Colouring (Fin 6)) :
 def split : Colouring (Fin 6) where
   red x y := decide (x.val / 3 = y.val / 3)
   symm x y := by simp [eq_comm]
-
+/-- Some red-blue colouring of the complete graph on six vertices has exactly two single-colour triangles. -/
 theorem six_sharp : ∃ G : Colouring (Fin 6), mono G = 2 := by
   refine ⟨split, ?_⟩
   apply (six_eq_iff split).2
@@ -365,7 +365,7 @@ theorem mono_eq_increasing (H : Colouring (Fin 6)) :
   unfold mono
   rw [ordered_eq_six]
   omega
-
+/-- Goodman's lower bound here uses six times the number of single-colour triangles counted once each in increasing vertex order. -/
 theorem increasing_lower :
     n * (n - 1) * (n - 2) ≤
       6 * increasingMono G + 3 * (n * ((n - 1)^2 / 4)) := by
